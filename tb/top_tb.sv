@@ -6,7 +6,7 @@ module top_tb;
 logic [3:0] bcd;
 logic [6:0] seg7;
 
-top 
+top top_inst 
 (
     //.clk(clk),
     /** add additional signals */
@@ -23,8 +23,8 @@ initial begin
 end
 
 initial begin
-    clk<=1'b1;
-    #(CLK_PERIOD*3);
+    //clk<=1'b1;
+    //#(CLK_PERIOD*3);
     // testbench logic goes below
 
     for(int i = 0; i < 16; i++) begin
