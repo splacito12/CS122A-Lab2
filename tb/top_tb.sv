@@ -1,16 +1,16 @@
 `include "src/top.sv"
-`default_nettype none
 
 module top_tb;
 //logic clk;
-logic [3:0] bcd;
-logic [6:0] seg7;
+logic [3:0] val1;
+logic [3:0] val2;
+logic [7:0] seg7;
 
-top top_inst 
-(
+top top_inst (
     //.clk(clk),
     /** add additional signals */
-    .bcd(bcd),
+    .val1(val1),
+    .val2(val2),
     .seg7(seg7)
 );
 
@@ -26,13 +26,32 @@ initial begin
     //clk<=1'b1;
     //#(CLK_PERIOD*3);
     // testbench logic goes below
+    val1 = 4'd0;
+    val2 = 4'd0;
+    #10;
 
-    for(int i = 0; i < 16; i++) begin
-        bcd = i;
-        #10;
-    end
+    val1 = 4'd1;
+    val2 = 4'd3;
+    #10;
+
+    val1 = 4'd4;
+    val2 = 4'd6;
+    #10;
+
+    val1 = 4'd2;
+    val2 = 4'd2;
+    #10;
+
+    //overflow test
+    val1 = 4'd8;
+    val2 = 4'd10;
+    #10;
+
+    val1 = 4'd15;
+    val2 = 4'd2;
+    #10;
+
     $finish;
 end
 
 endmodule
-`default_nettype wire
